@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: priority_board
+      POSTGRES_USER: alfgunnarandersen
+      POSTGRES_PASSWORD: yourpassword
+    volumes:
+      - ./priority-board-backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./priority-board-backend
+    env_file: ./priority-board-backend/.env
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build: ./priority-board-frontend/teamflow-prioritize
+    env_file: ./priority-board-frontend/teamflow-prioritize/.env
+    ports:
+      - "8080:8080"
