@@ -20,7 +20,7 @@ services:
       - "3000:3000"
 
   frontend:
-    build: ./priority-board-frontend/teamflow-prioritize
-    env_file: ./priority-board-frontend/teamflow-prioritize/.env
+    build: ./priority-board-frontend
+    env_file: ./priority-board-frontend/.env
     ports:
       - "8080:8080"
